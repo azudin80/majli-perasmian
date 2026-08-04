@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Majlis Perasmian Hari Pentadbir 2026</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+
+    background:linear-gradient(135deg,#003366,#00509E);
+    color:white;
+    font-family:Arial,Helvetica,sans-serif;
+    overflow:hidden;
+
+}
+
+.container{
+
+    width:100%;
+    height:100vh;
+
+    display:flex;
+    flex-direction:column;
+    justify-content:center;
+    align-items:center;
+
+    text-align:center;
+
+}
+
+.logo{
+
+    width:220px;
+    margin-bottom:30px;
+
+}
+
+.title{
+
+    font-size:42px;
+    font-weight:bold;
+
+}
+
+.subtitle{
+
+    font-size:22px;
+    margin-top:10px;
+    color:#ddd;
+
+}
+
+.waiting{
+
+    margin-top:40px;
+    font-size:28px;
+
+}
+
+.loading{
+
+    width:300px;
+    height:12px;
+    background:white;
+    border-radius:20px;
+    margin-top:25px;
+    overflow:hidden;
+
+}
+
+.loading span{
+
+    display:block;
+    width:100%;
+    height:100%;
+    background:#FFD200;
+
+    animation:loading 2s infinite;
+
+}
+
+@keyframes loading{
+
+0%{transform:translateX(-100%);}
+100%{transform:translateX(100%);}
+
+}
+
+#countdown{
+
+    position:fixed;
+
+    width:100%;
+    height:100%;
+
+    background:#002855;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+
+    font-size:220px;
+    font-weight:bold;
+
+    z-index:9999;
+
+}
+
+video{
+
+    position:fixed;
+    width:100%;
+    height:100%;
+    top:0;
+    left:0;
+
+    display:none;
+
+    object-fit:cover;
+
+    z-index:99999;
+
+}
+
+#finish{
+
+    position:fixed;
+
+    top:0;
+    left:0;
+
+    width:100%;
+    height:100%;
+
+    background:#002855;
+
+    display:none;
+
+    justify-content:center;
+    align-items:center;
+    flex-direction:column;
+
+    text-align:center;
+
+    z-index:999999;
+
+}
+
+#finish img{
+
+    width:250px;
+    margin-bottom:30px;
+
+}
+
+.finishTitle{
+
+    font-size:50px;
+    font-weight:bold;
+
+}
+
+.finishSub{
+
+    margin-top:15px;
+
+    font-size:30px;
+
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="container">
+
+<img src="logo.png" class="logo">
+
+<div class="title">
+
+MAJLIS PERASMIAN
+
+</div>
+
+<div class="title">
+
+HARI PENTADBIR 2026
+
+</div>
+
+<div class="subtitle">
+
+Universiti Malaysia Perlis
+
+</div>
+
+<div class="waiting">
+
+📱 Menunggu Perasmian...
+
+</div>
+
+<div class="loading">
+
+<span></span>
+
+</div>
+
+</div>
+
+<div id="countdown">
+
+3
+
+</div>
+
+<video id="video" preload="auto">
+
+<source src="https://youtu.be/J2jpin921KE?si=4rWEubVze02Qsyiz">
+
+</video>
+
+<div id="finish">
+
+<img src="logo.png">
+
+<div class="finishTitle">
+
+🎉 MAJLIS DENGAN INI
+
+</div>
+
+<div class="finishTitle">
+
+DIRASMIKAN
+
+</div>
+
+<div class="finishSub">
+
+Hari Pentadbir 2026
+
+</div>
+
+</div>
+
+<script>
+
+let lastStart = null;
+
+const countdown = document.getElementById("countdown");
+const video = document.getElementById("video");
+const finish = document.getElementById("finish");
+
+video.load();
+
+function startCountdown(){
+
+let number = 3;
+
+countdown.style.display="flex";
+
+countdown.innerHTML=number;
+
+let timer = setInterval(()=>{
+
+number--;
+
+if(number>0){
+
+countdown.innerHTML=number;
+
+}else{
+
+clearInterval(timer);
+
+countdown.style.display="none";
+
+playVideo();
+
+}
+
+},1000);
+
+}
+
+function playVideo(){
+
+video.style.display="block";
+
+if(video.requestFullscreen){
+
+video.requestFullscreen();
+
+}
+
+video.play();
+
+}
+
+video.onended=function(){
+
+video.style.display="none";
+
+finish.style.display="flex";
+
+confetti();
+
+}
+
+function confetti(){
+
+for(let i=0;i<250;i++){
+
+let e=document.createElement("div");
+
+e.innerHTML=["🎉","🎊","✨","🎆"][Math.floor(Math.random()*4)];
+
+e.style.position="fixed";
+
+e.style.left=Math.random()*100+"%";
+
+e.style.top="-50px";
+
+e.style.fontSize=(20+Math.random()*30)+"px";
+
+e.style.transition="4s linear";
+
+document.body.appendChild(e);
+
+setTimeout(()=>{
+
+e.style.top="110%";
+e.style.transform="rotate(720deg)";
+
+},50);
+
+}
+
+}
+
+setInterval(function(){
+
+let start=localStorage.getItem("START_SHOW");
+
+if(start!=null && start!=lastStart){
+
+lastStart=start;
+
+startCountdown();
+
+}
+
+},500);
+
+</script>
+
+</body>
+</html>

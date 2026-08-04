@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Admin - Majlis Perasmian Hari Pentadbir 2026</title>
+<style>
+body{
+    margin:0;
+    font-family:Arial,Helvetica,sans-serif;
+    background:linear-gradient(135deg,#002b5c,#005fa3);
+    color:white;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    height:100vh;
+}
+.card{
+    width:90%;
+    max-width:700px;
+    background:rgba(255,255,255,.08);
+    backdrop-filter:blur(8px);
+    border-radius:20px;
+    padding:40px;
+    text-align:center;
+    box-shadow:0 10px 30px rgba(0,0,0,.4);
+}
+img{width:180px;margin-bottom:20px;}
+h1{margin:5px;font-size:40px;}
+h2{font-weight:normal;color:#ddd;}
+#status{font-size:22px;margin:25px 0;}
+button{
+    width:100%;
+    padding:22px;
+    font-size:28px;
+    border:none;
+    border-radius:15px;
+    cursor:pointer;
+    margin-top:20px;
+    font-weight:bold;
+}
+#launch{background:#FFD200;color:#003366;}
+#launch:hover{background:white;}
+#reset{background:#d62828;color:white;}
+#reset:hover{background:#ff4d4d;}
+.footer{margin-top:30px;color:#ccc;}
+.toast{
+    position:fixed;
+    top:20px;
+    right:20px;
+    background:#1f7a1f;
+    color:#fff;
+    padding:14px 20px;
+    border-radius:10px;
+    opacity:0;
+    transform:translateY(-15px);
+    transition:.3s;
+    box-shadow:0 6px 20px rgba(0,0,0,.3);
+}
+.toast.show{opacity:1;transform:translateY(0);}
+</style>
+</head>
+<body>
+
+<div class="card">
+<img src="logo.png" alt="Logo">
+<h1>MAJLIS PERASMIAN</h1>
+<h1>HARI PENTADBIR 2026</h1>
+<h2>Universiti Malaysia Perlis</h2>
+
+<div id="status">Status Sistem : MENUNGGU</div>
+
+<button id="launch">🚀 RASMIKAN MAJLIS</button>
+<button id="reset">🔄 RESET</button>
+
+<div class="footer">Halaman Pentadbir</div>
+</div>
+
+<div id="toast" class="toast"></div>
+
+<script>
+const launch=document.getElementById("launch");
+const reset=document.getElementById("reset");
+const status=document.getElementById("status");
+const toast=document.getElementById("toast");
+
+function showToast(msg,color="#1f7a1f"){
+    toast.textContent=msg;
+    toast.style.background=color;
+    toast.classList.add("show");
+    setTimeout(()=>toast.classList.remove("show"),2500);
+}
+
+launch.onclick=function(){
+    status.innerHTML="✅ Arahan telah dihantar kepada semua peserta.";
+    localStorage.setItem("START_SHOW",Date.now());
+    showToast("Arahan berjaya dihantar.");
+}
+
+reset.onclick=function(){
+    localStorage.removeItem("START_SHOW");
+    status.innerHTML="🔄 Sistem telah direset.";
+    showToast("Sistem berjaya direset.","#d62828");
+}
+</script>
+
+</body>
+</html>
